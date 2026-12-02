@@ -66,11 +66,12 @@ function raceChart(board) {
     const pts = [[x(0), y(0)], ...t.series.map((v, i) => [x(i + 1), y(v)])].map(p => p.join(',')).join(' ');
     const last = t.series[t.series.length - 1];
     return `<polyline fill="none" stroke="${COLORS[k % COLORS.length]}" stroke-width="${k ? 3 : 5}" stroke-linejoin="round" points="${pts}"/>`
-      + `<text x="${Math.min(x(t.series.length) + 6, 560)}" y="${y(last) + 4}" fill="${COLORS[k % COLORS.length]}" font-size="12" font-weight="800">${esc(t.name.replace(/^Team /, ''))} ${esc(t.label)}</text>`;
+      + `<circle cx="${x(t.series.length)}" cy="${y(last)}" r="5" fill="${COLORS[k % COLORS.length]}"/>`;
   }).join('');
+  const key = `<div class="legend" style="margin-top:6px">${teams.map((t, k) => `<span><i style="background:${COLORS[k % COLORS.length]}"></i>${esc(t.name)} ${esc(t.label)}</span>`).join('')}</div>`;
   const grid = [0, 1, 2, 3].map(i => 30 + i * 60).map(v => `<line x1="40" y1="${v}" x2="628" y2="${v}"/>`).join('');
   const ticks = [1, 6, 10, 14, 18].map(h => `<text x="${x(h) - 4}" y="250">${h}</text>`).join('');
-  return `<svg viewBox="0 0 640 260" width="100%" role="img" aria-label="How the team race unfolded hole by hole"><g stroke="#1c3850">${grid}</g><g fill="#8aa4b8" font-size="11">${ticks}<text x="6" y="34">${board.kind === 'points' ? 'More' : 'Better'}</text></g>${lines}</svg>`;
+  return `<svg viewBox="0 0 640 260" width="100%" role="img" aria-label="How the team race unfolded hole by hole"><g stroke="#1c3850">${grid}</g><g fill="#8aa4b8" font-size="14">${ticks}<text x="2" y="24" font-size="12">${board.kind === 'points' ? 'Points' : 'Better'} ↑</text></g>${lines}</svg>${key}`;
 }
 
 function card(c, words) {
@@ -84,7 +85,9 @@ function card(c, words) {
 function strip(s) {
   const cells = Array.from({ length: 18 }, (_, i) => {
     const n = i + 1, x = s.holes[n];
-    return `<div class="h ${x ? x[0] : ''}"><b>${n}</b>${x ? `<small>${esc(x[1])}</small>` : ''}</div>`;
+    const who = x ? x[1].replace(/ x(\d+)$/, '') : '';
+    const times = x && / x\d+$/.test(x[1]) ? x[1].match(/x\d+$/)[0] : '';
+    return `<div class="h ${x ? x[0] : ''}" ${x ? `title="${esc(x[1])}"` : ''}><b>${n}</b>${x ? `<small>${esc(who.length > 7 ? who.split(' ')[0].slice(0, 6) : who)}${times ? ` ${times}` : ''}</small>` : ''}</div>`;
   }).join('');
   return `<div class="card"><div style="font-weight:800;margin-bottom:10px">${esc(s.name)}${s.pot ? ` · ${money(s.pot)} pot` : ''}${s.perSkin ? ` · <span style="color:var(--gold)">${money(s.perSkin)} a skin</span>` : ''}</div><div class="strip">${cells}</div>
     <div class="legend"><span><i style="background:var(--green)"></i>Won</span><span><i style="background:var(--red)"></i>Not backed up</span><span><i style="background:var(--gold)"></i>Worth double</span></div></div>`;
