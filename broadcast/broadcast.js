@@ -1,19 +1,5 @@
-// The Winter Classic Broadcast. Each page is written once its day is in; until then
-// it shows the "please stand by" screen with a countdown to the first tee time.
-// When a page goes live, add it to ON_AIR so the tabs mark it and /broadcast/ opens it.
-const ON_AIR = []; // e.g. ['day-1', 'overall']
-
-const PAGES = ['day-1', 'day-2', 'day-3', 'overall'];
-
-// Tabs: which pages are live, and the current one
-document.querySelectorAll('.tabs a').forEach(a => {
-  const page = a.dataset.page;
-  const live = ON_AIR.includes(page);
-  a.classList.toggle('live', live);
-  const s = a.querySelector('small');
-  if (s && live) s.textContent = page === 'overall' ? 'Updated' : 'On air';
-});
-
+// The Winter Classic Broadcast: the countdown on the "Please stand by" screen.
+// render.js fills a page in once its day's broadcast is on the server.
 // Countdown to a page's start (data-start="2026-12-04T10:30:00-05:00")
 const count = document.querySelector('.count[data-start]');
 if (count) {
@@ -48,4 +34,3 @@ window.moneyBars = (id, rows) => {
   setTimeout(() => document.querySelectorAll(`#${id} .fill`).forEach(f => { f.style.width = f.dataset.w + '%'; }), 250);
 };
 
-window.BROADCAST = { ON_AIR, PAGES };

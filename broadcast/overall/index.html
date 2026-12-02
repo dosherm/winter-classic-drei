@@ -12,10 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../broadcast.css">
 </head>
-<body>
+<body data-page="overall">
   <div class="bug"><span class="dot"></span><a href="../../">The Winter Classic Broadcast</a></div>
   <nav class="tabs" aria-label="Broadcast pages"><a href="../day-1/" data-page="day-1">Day 1<small>Fri</small></a><a href="../day-2/" data-page="day-2">Day 2<small>Sat</small></a><a href="../day-3/" data-page="day-3">Day 3<small>Sun</small></a><a href="../overall/" data-page="overall" aria-current="page">Overall<small>Trip</small></a></nav>
   <div class="wrap">
+  <div id="standby">
     <div class="standby" role="img" aria-label="Please stand by">
       <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="bars2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -37,6 +38,9 @@
     <div class="tees"><span>Fri 10:30</span><span>Sat 10:30</span><span>Sun 8:30</span></div>
     <p class="note">Webbs Reserve Golf Club, Punta Gorda, Fla. · Pairings and scorecards are in the B&amp;B Golf app.</p>
   </div>
+  <div id="show" hidden></div>
+  </div>
   <script src="../broadcast.js"></script>
+  <script src="../render.js"></script>
 </body>
 </html>

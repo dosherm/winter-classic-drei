@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Winter Classic Broadcast</title>
-<meta http-equiv="refresh" content="2; url=day-1/">
+<noscript><meta http-equiv="refresh" content="0; url=day-1/"></noscript>
 <style>body{margin:0;background:#07121d;color:#eaf4fb;font:16px system-ui;display:grid;place-items:center;height:100vh}</style>
-</head><body><p>Tuning in…</p>
-<script src="broadcast.js"></script>
-<script>const on = BROADCAST.ON_AIR.filter(p => p !== 'overall'); location.replace((on[on.length - 1] || 'day-1') + '/');</script>
+</head><body data-page="index"><p>Tuning in…</p>
+<script src="render.js"></script>
+<script>setTimeout(() => { if (location.pathname.endsWith('/broadcast/')) location.replace('day-1/' + location.search); }, 6000);</script>
 </body></html>
