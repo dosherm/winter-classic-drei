@@ -94,6 +94,14 @@ h2::before { content:""; width:6px; height:22px; background:var(--gold); flex:no
 /* Closest to the pin and shanks */
 .potd { display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; }
 .big { font:700 64px/1 Oswald; color:var(--gold); }
+.awards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+.aw { display:flex; gap:12px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+.aw.top { border-color:var(--gold); background:linear-gradient(160deg,#1f3a52,var(--panel)); }
+.aw .ic { font-size:28px; line-height:1; flex:none; }
+.aw .t { font:700 16px Oswald, sans-serif; text-transform:uppercase; letter-spacing:.05em; color:var(--gold); }
+.aw .w { margin-top:2px; line-height:1.4; }
+.aw .w .d { color:var(--ice); font-weight:700; margin-left:6px; white-space:nowrap; }
+.aw .y { color:var(--muted); font-size:13px; margin-top:2px; }
 .pins { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-top:12px; }
 .pin { background:var(--panel2); border-radius:12px; padding:12px; text-align:center; }
 .pin .d { font:700 26px Oswald; color:var(--ice); }

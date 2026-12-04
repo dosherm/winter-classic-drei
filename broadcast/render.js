@@ -98,6 +98,15 @@ function bars(rows) {
   return rows.map(r => `<div class="bar"><span>${esc(r.label)}</span><div class="track"><div class="fill" data-w="${r.amount / top * 100}"></div></div><span class="amt">${esc(r.show ?? money(r.amount))}</span></div>`).join('');
 }
 
+// The Day Recap's titles (Low Net, Low Gross...): who won each and what earned it
+function award(a) {
+  const same = a.winners.every(x => x.detail === a.winners[0].detail);
+  const who = same
+    ? `<b>${a.winners.map(x => esc(a.winners.length > 1 ? x.short : x.name)).join(', ')}</b><span class="d">${esc(a.winners[0].detail)}</span>`
+    : a.winners.map(x => `<b>${esc(x.short)}</b> <span class="d">${esc(x.detail)}</span>`).join('<br>');
+  return `<div class="aw${a.key === 'lownet' || a.key === 'lowgross' ? ' top' : ''}"><div class="ic">${a.icon}</div><div><div class="t">${esc(a.title)}</div><div class="w">${who}</div><div class="y">${esc(a.why)}</div></div></div>`;
+}
+
 function headline(words) {
   const [a, b] = words.headline || [];
   return `${esc(a)}${b ? ` <span>${esc(b)}</span>` : ''}`;
@@ -115,6 +124,7 @@ function renderDay({ data: d, words: w }) {
     ${board ? `<h2>The leaderboard</h2><div class="card"><table class="lb">${board.teams.map(t => `<tr><td class="pos">${t.place}</td><td><div class="team">${esc(t.name)}</div><div class="who">${t.players.map(esc).join(' · ')}</div></td><td class="score"${t.place > 1 && board.teams.length > 2 && t === board.teams[board.teams.length - 1] ? ' style="color:var(--muted)"' : ''}>${esc(t.label)}</td><td class="money">${t.won > 0 ? money(t.won) : ''}</td></tr>`).join('')}</table></div>
       <h2>How the race unfolded</h2><div class="card">${raceChart(board)}${w.raceNote ? `<p class="note">${esc(w.raceNote)}</p>` : ''}</div>` : ''}
     ${d.cards.length ? `<h2>Today's cards</h2><div class="tcards">${d.cards.map(c => card(c, w)).join('')}</div><div class="tap">Tap a card to flip it<span class="swipe"> · swipe for more</span></div>` : ''}
+    ${(d.awards || []).length ? `<h2>The awards</h2>${w.awardsLine ? `<p class="note" style="margin:0 0 10px">${esc(w.awardsLine)}</p>` : ''}<div class="awards">${d.awards.map(award).join('')}</div>` : ''}
     ${d.skins.length ? `<h2>Skins watch</h2><div class="grid2">${d.skins.map(strip).join('')}</div>${w.skinsNote ? `<p class="note">${esc(w.skinsNote)}</p>` : ''}` : ''}
     ${d.money.length ? `<h2>Who's buying dinner</h2><div class="card" id="money">${bars(d.money.slice(0, 12).map(m => ({ label: m.name, amount: m.won })))}</div>` : ''}
     ${d.ctp.length ? `<h2>Closest to the pin</h2>${w.ctpLine ? `<p class="note" style="margin:0 0 10px">${esc(w.ctpLine)}</p>` : ''}<div class="pins">${d.ctp.map(c => `<div class="pin"><div class="d">#${c.hole}</div>${esc(c.name)}${c.won ? `<br><span style="color:var(--gold);font-weight:800">${money(c.won)}</span>` : ''}</div>`).join('')}</div>` : ''}
