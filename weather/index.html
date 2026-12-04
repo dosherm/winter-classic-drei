@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Golf Weather · Winter Classic · Part DREI</title>
+<meta name="description" content="Golf weather for Day 1, Friday December 4, 2026, Punta Gorda FL">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1d1d1f;
+    --deep: #2b3a44;
+    --ice: #c3dbe6;
+    --frost: #f2f8fb;
+    --snow: #ffffff;
+    --glacier: #8fb9cd;
+    --steel: #4f7f97;
+    --ink: #1d1d1f;
+    --muted: #5d6b74;
+    --line: #d6e6ee;
+    --gold: #e0a526;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; overflow-x: hidden; font-family: Montserrat, system-ui, sans-serif; color: var(--ink); background: var(--frost); line-height: 1.55; }
+  h1, h2, h3 { font-family: Yellowtail, cursive; font-weight: 700; margin: 0; }
+  a { color: var(--steel); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  #hero { position: relative; overflow: hidden; color: var(--ink); text-align: center;
+    background: linear-gradient(180deg, #a9cadb 0%, var(--ice) 45%, var(--frost) 100%); padding: 56px 20px 90px; }
+  #hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 60px;
+    background: var(--snow); clip-path: polygon(0 60%, 12% 30%, 24% 55%, 38% 20%, 52% 50%, 66% 25%, 80% 55%, 92% 35%, 100% 50%, 100% 100%, 0 100%); }
+  .logo { width: min(520px, 86vw); height: auto; display: block; margin: 8px auto 0; filter: drop-shadow(0 10px 24px rgba(29,29,31,.18)); }
+  /* Snow over the whole page */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  .flake { position: absolute; top: -24px; color: #fff; text-shadow: 0 0 2px rgba(29,29,31,.75), 0 0 6px rgba(79,127,151,.9); animation: fall linear infinite; will-change: transform; }
+  @keyframes fall { to { transform: translate3d(var(--drift, 30px), 108vh, 0) rotate(360deg); } }
+  /* Part DREI with clinking mugs */
+  .part:hover { box-shadow: 0 0 0 4px var(--ice); }
+  .part:active { transform: scale(.97); }
+  .part:focus-visible { outline: 3px solid var(--steel); outline-offset: 3px; }
+  .part { font: inherit; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; display: inline-flex; align-items: center; gap: 14px; margin-top: 10px; font-weight: 800; letter-spacing: .45em; font-size: clamp(1.1rem, 3.6vw, 1.6rem); padding: 8px 10px 8px 22px; border: 3px solid var(--ink); border-radius: 999px; background: var(--snow); }
+  .mugs { display: inline-flex; font-size: 1.5em; line-height: 1; letter-spacing: 0; position: relative; }
+  .mug { display: inline-block; animation: clinkL 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+  .mug.r { animation-name: clinkR; margin-left: -6px; }
+  .mugs .spark { position: absolute; left: 50%; top: -12px; transform: translateX(-50%) scale(0); font-size: .55em; animation: spark 2.4s ease-in-out infinite; }
+  @keyframes clinkL { 0%, 30%, 100% { transform: rotate(-4deg) translateX(-6px); } 45%, 55% { transform: rotate(16deg) translateX(3px); } }
+  @keyframes clinkR { 0%, 30%, 100% { transform: scaleX(-1) rotate(-4deg) translateX(-6px); } 45%, 55% { transform: scaleX(-1) rotate(16deg) translateX(3px); } }
+  @keyframes spark { 0%, 42%, 70%, 100% { transform: translateX(-50%) scale(0); opacity: 0; } 50% { transform: translateX(-50%) scale(1.2); opacity: 1; } }
+  .eyebrow { letter-spacing: .32em; text-transform: uppercase; font-size: .78rem; color: var(--deep); font-weight: 700; }
+  #hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hero-meta { font-size: 1.05rem; color: var(--deep); margin-top: 18px; font-weight: 600; }
+  .countdown { display: inline-flex; gap: 14px; margin-top: 30px; position: relative; z-index: 1; }
+  .cd { background: var(--snow); border: 3px solid var(--ink); border-radius: 14px; padding: 10px 14px; min-width: 80px; }
+  .cd b { display: block; font-size: 1.8rem; font-weight: 800; }
+  .cd small { font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .countdown-label { margin-top: 12px; font-size: .85rem; color: var(--deep); font-weight: 600; position: relative; z-index: 1; }
+  nav.jump { position: relative; z-index: 1; margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  nav.jump a { color: var(--ink); background: var(--snow); text-decoration: none; font-size: .85rem; font-weight: 600; padding: 7px 14px; border: 2px solid var(--ink); border-radius: 999px; }
+  nav.jump a:hover { background: var(--ice); }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  section { background: var(--snow); }
+  section.dark { background: radial-gradient(ellipse at 50% 0%, #34444f 0%, var(--night) 75%); color: var(--snow); }
+  .rule { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .rule::before, .rule::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .2; }
+  .rule h2 { font-size: clamp(2.4rem, 6vw, 3.4rem); font-weight: 400; line-height: 1.1; }
+  section.dark .rule h2 { color: var(--snow); text-shadow: 3px 3px 0 #000; }
+  section:not(.dark) .rule h2 { color: var(--ink); text-shadow: 3px 3px 0 var(--ice); }
+  .kicker { text-align: center; font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--steel); font-weight: 700; }
+  section.dark .kicker { color: var(--glacier); }
+  .lead { text-align: center; color: var(--muted); max-width: 680px; margin: 10px auto 34px; }
+  section.dark .lead { color: var(--ice); }
+  .card { background: var(--snow); border: 3px solid var(--ink); border-radius: var(--radius); padding: 22px; box-shadow: 6px 6px 0 var(--ice); }
+  section.dark .card { background: rgba(195,219,230,.08); border: 2px solid var(--ice); box-shadow: none; }
+  .grid { display: grid; gap: 16px; }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+  /* Schedule */
+  .day-tag { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--glacier); font-weight: 700; }
+  .day-date { font-family: Yellowtail, cursive; font-size: 2.2rem; margin: 2px 0 6px; }
+  .day-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(207,230,245,.15); font-size: .95rem; }
+  .day-row span:first-child { color: var(--ice); }
+
+  /* Course */
+  .course-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .course-head { grid-template-columns: 1fr; } }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat { background: var(--ice); border: 2px solid var(--ink); border-radius: 12px; padding: 12px; text-align: center; }
+  .stat b { display: block; font-size: 1.6rem; font-weight: 800; color: var(--ink); }
+  .stat small { color: var(--deep); font-weight: 700; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.holes { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .88rem; text-align: center; }
+  table.holes th, table.holes td { padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  table.holes th:first-child, table.holes td:first-child { text-align: left; font-weight: 600; color: var(--muted); padding-left: 0; }
+  table.holes tr.head th { background: var(--ink); color: var(--snow); }
+  table.holes tr.head th:first-child { background: var(--ink); color: var(--ice); padding-left: 8px; }
+  table.holes .tot { font-weight: 800; background: var(--ice); }
+  .tees { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tee { font-size: .82rem; padding: 6px 10px; border-radius: 8px; background: var(--frost); border: 1px solid var(--line); }
+  .tee.ours { background: var(--ink); color: var(--snow); border-color: var(--ink); font-weight: 700; }
+
+  /* Field */
+  .flight h3 { font-size: 2rem; font-weight: 400; display: flex; align-items: baseline; gap: 10px; }
+  .flight h3 small { font-family: Montserrat, sans-serif; font-size: .75rem; color: var(--glacier); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+  .player { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(207,230,245,.15); }
+  .player .nm { font-weight: 600; }
+  .player .hc { font-variant-numeric: tabular-nums; color: var(--ice); font-size: .9rem; white-space: nowrap; }
+  .player .hc b { color: var(--snow); }
+
+  /* Teams */
+  .tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tabs button { font: inherit; font-weight: 700; border: 2px solid var(--ink); background: var(--snow); color: var(--ink); padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: var(--snow); }
+  .team h3 { font-size: 1.8rem; font-weight: 400; display: flex; justify-content: space-between; align-items: baseline; }
+  .team h3 small { font-family: Montserrat, sans-serif; font-size: .8rem; color: var(--muted); font-weight: 600; }
+  .member { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+  .fl { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 800; border: 2px solid var(--ink); }
+  .fA { background: var(--ink); color: var(--snow); } .fB { background: var(--steel); color: var(--snow); } .fC { background: var(--ice); color: var(--ink); } .fD { background: var(--snow); color: var(--ink); }
+  .member .ch { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .find { max-width: 520px; margin: 0 auto 22px; text-align: center; }
+  .find label { display: block; font-weight: 700; margin-bottom: 6px; }
+  .find select { font: inherit; padding: 9px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--snow); color: var(--ink); width: 100%; max-width: 320px; }
+  .find ul { list-style: none; padding: 0; margin: 14px 0 0; text-align: left; }
+  .find li { padding: 8px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+  .team.mine { outline: 3px solid var(--glacier); outline-offset: 2px; }
+  .member.me span:nth-child(2) { font-weight: 800; }
+  .note { font-size: .88rem; color: var(--muted); text-align: center; margin-top: 18px; }
+  .badge { display: inline-block; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 800; color: var(--ink); background: var(--ice); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 10px; }
+
+  /* Formats & rules */
+  .fmt .day-tag { color: var(--steel); }
+  .fmt h3 { font-size: 2.2rem; font-weight: 400; margin: 4px 0 8px; }
+  .fmt p { margin: 0 0 10px; color: #2f3a41; }
+  .pts { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .pts td { padding: 5px 0; border-top: 1px solid var(--line); }
+  .pts td:last-child { text-align: right; font-weight: 700; }
+  .rules h3 { font-size: 1.9rem; font-weight: 400; margin-bottom: 8px; color: var(--ice); }
+  .rules ul { margin: 0; padding-left: 18px; }
+  .rules li { margin: 6px 0; }
+  .money { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
+  .money div { text-align: center; padding: 16px 8px; border-radius: 14px; background: var(--snow); color: var(--ink); border: 3px solid var(--ice); }
+  .money b { display: block; font-size: 2rem; font-weight: 800; }
+  .money small { color: var(--deep); font-size: .8rem; font-weight: 600; }
+  .muted { color: var(--muted); }
+  .loading { text-align: center; color: var(--muted); padding: 20px; }
+  section.dark .loading { color: var(--ice); }
+  footer { text-align: center; padding: 34px 20px 50px; color: var(--muted); font-size: .85rem; }
+
+  #top { text-align: center; padding: 36px 20px 40px; background: linear-gradient(180deg, #a9cadb 0%, var(--ice) 45%, var(--frost) 100%); }
+  #top .logo { width: min(300px, 70vw); }
+  #top h1 { font-size: clamp(2.6rem, 9vw, 4rem); font-weight: 400; line-height: 1.15; margin-top: 12px; }
+  table.wx { width: 100%; border-collapse: collapse; text-align: center; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  table.wx th, table.wx td { padding: 10px 3px; border-bottom: 1px solid var(--line); }
+  table.wx thead th { background: var(--ink); color: var(--snow); font-size: .75rem; }
+  .tablecard { padding: 8px; max-width: 720px; margin: 0 auto; }
+  .meter { display: flex; gap: 6px; margin-bottom: 10px; }
+  .meter i { flex: 1; height: 10px; border-radius: 6px; border: 1px solid var(--ice); }
+  .meter i.on { background: var(--ice); }
+  .rate p { margin: 0; }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<header id="top">
+  <img class="logo" src="../logo.svg" width="296" height="213" alt="Webb's Winter Classic">
+  <h1>Golf Weather</h1>
+  <div class="hero-meta">Friday · Dec 4 · 10:30 am – 3 pm · Punta Gorda</div>
+  <nav class="jump" aria-label="Pages"><a href="../">← Winter Classic</a><a href="../#teams">Teams</a></nav>
+</header>
+<section>
+  <div class="wrap">
+    <div class="kicker">Verdict</div>
+    <div class="rule"><h2>8 out of 10</h2></div>
+    <p class="lead">Warm, sticky and very playable. Not a snowflake in the forecast.</p>
+    <div class="card tablecard"><table class="wx"><thead><tr><th>Time</th><th>Temp</th><th>Humidity</th><th>Wind mph</th><th>Rain</th></tr></thead><tbody><tr><th scope="row">11 AM</th><td>82°</td><td>80%</td><td>SE 9</td><td>8%</td></tr><tr><th scope="row">12 PM</th><td>83°</td><td>77%</td><td>SE 9</td><td>10%</td></tr><tr><th scope="row">1 PM</th><td>84°</td><td>73%</td><td>SSE 8</td><td>4%</td></tr><tr><th scope="row">2 PM</th><td>84°</td><td>73%</td><td>SE 7</td><td>7%</td></tr><tr><th scope="row">3 PM</th><td>84°</td><td>72%</td><td>SE 6</td><td>10%</td></tr></tbody></table></div>
+    <p class="note">No thunder forecast through 4 pm; slight chance of storms from 5 pm. Rain chance rises to 65% tonight. Sunset 5:34 pm.</p>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <div class="kicker">The full profile</div>
+    <div class="rule"><h2>Ratings</h2></div>
+    <p class="lead">Scored 1 (barely there) to 5 (serious).</p>
+    <div class="grid g3"><div class="card rate"><div class="day-tag">🌧️ Rain gear</div><div class="day-date">1/5 · Light</div><div class="meter" role="img" aria-label="1 out of 5"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p>Leave the rain suit in the bag or car. An umbrella is plenty.</p></div><div class="card rate"><div class="day-tag">🦟 Insects</div><div class="day-date">3/5 · Moderate</div><div class="meter" role="img" aria-label="3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><p>Our estimate, not a measured index. Expect possible no-see-ums and mosquitoes near water and shade.</p></div><div class="card rate"><div class="day-tag">💧 Mugginess</div><div class="day-date">4/5 · Sticky</div><div class="meter" role="img" aria-label="4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div><p>Dew point 74–75°. Feels like about 90°.</p></div><div class="card rate"><div class="day-tag">💨 Wind</div><div class="day-date">2/5 · Light</div><div class="meter" role="img" aria-label="2 out of 5"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><p>Southeast breeze that fades through the afternoon. Daily peak gust about 15 mph.</p></div><div class="card rate"><div class="day-tag">☀️ Sun</div><div class="day-date">3/5 · Protect up</div><div class="meter" role="img" aria-label="3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><p>UV forecasts disagree, so treat it as strong.</p></div><div class="card rate"><div class="day-tag">🥵 Heat stress</div><div class="day-date">3/5 · Moderate</div><div class="meter" role="img" aria-label="3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><p>Not extreme, but you will sweat.</p></div></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="rule"><h2>Playing It</h2></div>
+    <div class="grid g3">
+      <div class="card fmt"><h3>Ball flight</h3><p>Wind matters by half a club at most. Check the direction on each hole.</p></div>
+      <div class="card fmt"><h3>Grip</h3><p>The real issue today. Bring 2–3 gloves and a dry towel.</p></div>
+      <div class="card fmt"><h3>Pack list</h3><p>SPF 30+, bug spray (picaridin or DEET), water and electrolytes, wicking shirt, hat, sunglasses, towel and umbrella.</p></div>
+    </div>
+    <p class="note">Forecast snapshot from the morning of Dec 4; it does not update itself. Hourly figures: <a href="https://forecast.weather.gov/MapClick.php?lat=26.93&amp;lon=-82.05&amp;FcstType=digital">National Weather Service</a> (nearby Solana). Feels-like and sunset: <a href="https://www.timeanddate.com/weather/@4157064/ext">timeanddate.com</a>.</p>
+  </div>
+</section>
+<footer>Winter Classic · Part DREI · Bourbon &amp; Bogeys · 2026</footer>
+<script>
+  // Snow
+  (() => {
+    const box = document.querySelector('.snow');
+    const n = window.innerWidth < 600 ? 60 : 90;
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = Math.random() < .4 ? '❄\uFE0E' : '•';
+      f.dataset.kind = f.textContent.length > 1 ? 'flake' : 'dot';
+      f.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+      f.style.left = Math.random() * 100 + '%';
+      f.style.fontSize = (f.dataset.kind === 'dot' ? 10 + Math.random() * 10 : 14 + Math.random() * 14) + 'px';
+      f.style.animationDuration = (8 + Math.random() * 12) + 's';
+      f.style.animationDelay = (-Math.random() * 20) + 's';
+      f.style.opacity = (.7 + Math.random() * .3).toFixed(2);
+      box.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>
